@@ -6,6 +6,9 @@
 #include <zephyr/xen/events.h>
 #include "console.h"
 
+#ifdef CONFIG_APOLLO_RT_VIRTIO
+#include "virtio.h"
+#endif
 
 #define SAMPLE_COUNT 100
 
@@ -97,8 +100,14 @@ int main(void)
 	}
 	printk("APOLLO_DOMU ready domid=%d counter_hz=%u period_ms=%u console=%s\n", domid,
 	       sys_clock_hw_cycles_per_sec(), CONFIG_APOLLO_RT_PERIOD_MS, apollo_console_transport());
+#ifdef CONFIG_APOLLO_RT_VIRTIO
+	apollo_virtio_start(domid);
+#endif
 	for (;;) {
 		k_msgq_get(&windows, &window, K_FOREVER);
+#ifdef CONFIG_APOLLO_RT_VIRTIO
+		apollo_virtio_heartbeat(window.sequence);
+#endif
 		qsort(window.jitter, SAMPLE_COUNT, sizeof(window.jitter[0]), compare_cycles);
 		printk("APOLLO_DOMU heartbeat domid=%d window=%u samples=%u uptime_ms=%lld "
 		       "p99_jitter_ns=%llu max_jitter_ns=%llu deadline_miss=%u\n", domid,

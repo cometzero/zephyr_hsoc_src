@@ -13,4 +13,10 @@ config APOLLO_RT_UART2
 	select UART_NS16550_ACCESS_WORD_ONLY
 	select UART_NS16550_DW8250_DW_APB
 
+config APOLLO_RT_VIRTIO
+	bool "Xen grant-backed virtio RNG and read-only disk"
+	default y
+	depends on DT_HAS_VIRTIO_MMIO_ENABLED
+	select CRC
+
 source "Kconfig.zephyr"

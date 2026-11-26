@@ -1,11 +1,17 @@
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.20.0)
 if(NOT DEFINED DTC_OVERLAY_FILE)
-  set(DTC_OVERLAY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/app.overlay;${CMAKE_CURRENT_SOURCE_DIR}/uart2.overlay")
+  set(DTC_OVERLAY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/app.overlay;${CMAKE_CURRENT_SOURCE_DIR}/uart2.overlay;${CMAKE_CURRENT_SOURCE_DIR}/virtio.overlay")
 endif()
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(apollo_xen_rt)
 target_sources(app PRIVATE src/main.c src/console.c)
 if(CONFIG_APOLLO_RT_UART2)
   target_sources(app PRIVATE src/uart_loopback.c)
+endif()
+if(CONFIG_APOLLO_RT_VIRTIO)
+  set(APOLLO_XEN_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../primary_compute/xen" CACHE PATH
+      "Xen source used to build the Apollo hypervisor")
+  target_include_directories(app PRIVATE "${APOLLO_XEN_SOURCE}/xen/include")
+  target_sources(app PRIVATE src/xenstore.c src/grants.c src/virtio.c)
 endif()
