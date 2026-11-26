@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include <zephyr/dt-bindings/interrupt-controller/arm-gic.h>
+&{/soc} {
+	rt_rng: virtio@2000000 {
+		compatible = "virtio,mmio";
+		reg = <0 0x02000000 0 0x200>;
+		interrupt-parent = <&gic>;
+		interrupts = <GIC_SPI 1 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
+	};
+	rt_block: virtio@2000200 {
+		compatible = "virtio,mmio";
+		reg = <0 0x02000200 0 0x200>;
+		interrupt-parent = <&gic>;
+		interrupts = <GIC_SPI 2 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
+	};
+};
