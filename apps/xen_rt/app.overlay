@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/ {
+	rt_boot_console: xen-boot-console {
+		compatible = "xen,hvc-consoleio";
+	};
+};
+
+&xen_hvc {
+	compatible = "zephyr,xen-guest-console";
+	boot-console = <&rt_boot_console>;
+};
+
+&{/soc} {
+	#address-cells = <2>;
+	#size-cells = <2>;
+};

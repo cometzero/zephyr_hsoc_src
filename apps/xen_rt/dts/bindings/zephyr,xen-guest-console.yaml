@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Xen guest UART using a supplied PV console ring or the boot console
+compatible: "zephyr,xen-guest-console"
+include: uart-controller.yaml
+properties:
+  boot-console:
+    type: phandle
+    required: true
+    description: Xen console_io device for domains booted from the host devicetree

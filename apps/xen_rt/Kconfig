@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+mainmenu "Apollo Xen real-time guest"
+
+config APOLLO_RT_PERIOD_MS
+	int "Periodic task interval in milliseconds"
+	range 1 1000
+	default 20
+
+source "Kconfig.zephyr"
