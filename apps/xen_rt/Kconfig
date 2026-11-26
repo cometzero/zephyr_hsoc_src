@@ -6,4 +6,11 @@ config APOLLO_RT_PERIOD_MS
 	range 1 1000
 	default 20
 
+config APOLLO_RT_UART2
+	bool
+	default y if DT_HAS_NS16550_ENABLED
+	select UART_INTERRUPT_DRIVEN
+	select UART_NS16550_ACCESS_WORD_ONLY
+	select UART_NS16550_DW8250_DW_APB
+
 source "Kconfig.zephyr"
