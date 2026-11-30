@@ -7,3 +7,6 @@ properties:
     type: phandle
     required: true
     description: Xen console_io device for domains booted from the host devicetree
+  boot-rx-uart:
+    type: phandle
+    description: Xen virtual PL011 used for input when no PV console ring is supplied

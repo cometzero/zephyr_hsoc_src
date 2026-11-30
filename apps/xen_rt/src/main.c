@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #include <errno.h>
 #include <stdlib.h>
+#include <zephyr/shell/shell.h>
+#include <zephyr/shell/shell_uart.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
 #include <zephyr/xen/events.h>
@@ -89,6 +91,14 @@ static int compare_cycles(const void *a, const void *b)
 	return (x > y) - (x < y);
 }
 
+static int cmd_status(const struct shell *sh, size_t argc, char **argv)
+{
+	shell_print(sh, "APOLLO_DOMU command=status domid=%d period_ms=%u uptime_ms=%lld",
+		    self_domid(), CONFIG_APOLLO_RT_PERIOD_MS, k_uptime_get());
+	return 0;
+}
+SHELL_CMD_ARG_REGISTER(status, NULL, "Show domain ID, task period and uptime.", cmd_status, 1, 0);
+
 int main(void)
 {
 	struct timing_window window;
@@ -103,6 +113,11 @@ int main(void)
 #ifdef CONFIG_APOLLO_RT_VIRTIO
 	apollo_virtio_start(domid);
 #endif
+	const struct shell *sh = shell_backend_uart_get_ptr();
+	/* Xen and the recovery PV relay both publish complete console lines. */
+	shell_prompt_change(sh, "domu:~$ \n");
+	shell_start(sh);
+
 	for (;;) {
 		k_msgq_get(&windows, &window, K_FOREVER);
 #ifdef CONFIG_APOLLO_RT_VIRTIO

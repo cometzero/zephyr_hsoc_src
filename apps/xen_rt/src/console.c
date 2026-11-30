@@ -6,6 +6,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/device_mmio.h>
+#include <zephyr/sys/sys_io.h>
 #include <zephyr/xen/events.h>
 #include <zephyr/xen/generic.h>
 #include <zephyr/xen/hvm.h>
@@ -15,12 +16,14 @@
 
 #define CONSOLE_NODE DT_CHOSEN(zephyr_console)
 #define BOOT_CONSOLE DEVICE_DT_GET(DT_PHANDLE(CONSOLE_NODE, boot_console))
+#define BOOT_RX_UART DT_PHANDLE(CONSOLE_NODE, boot_rx_uart)
 #define INIT_PRIORITY UTIL_INC(CONFIG_XEN_HVC_INIT_PRIORITY)
 
 static struct xencons_interface *ring;
 static evtchn_port_t port;
 static struct k_spinlock ring_lock;
 static atomic_t dropped;
+static mm_reg_t boot_rx;
 
 const char *apollo_console_transport(void)
 {
@@ -45,6 +48,10 @@ static int console_init(const struct device *dev)
 		return rc;
 	}
 	if (!pfn && !event) {
+#if DT_NODE_HAS_PROP(CONSOLE_NODE, boot_rx_uart)
+		device_map(&boot_rx, DT_REG_ADDR(BOOT_RX_UART), DT_REG_SIZE(BOOT_RX_UART),
+			   K_MEM_CACHE_NONE);
+#endif
 		return device_is_ready(BOOT_CONSOLE) ? 0 : -ENODEV;
 	}
 	if (!pfn || pfn > (UINTPTR_MAX >> XEN_PAGE_SHIFT) || !event ||
@@ -85,8 +92,16 @@ static void console_poll_out(const struct device *dev, unsigned char ch)
 
 static int console_poll_in(const struct device *dev, unsigned char *ch)
 {
+	if (boot_rx) {
+		if (sys_read32(boot_rx + 0x18) & BIT(4)) { /* PL011 UARTFR.RXFE */
+			return -1;
+		}
+		*ch = sys_read32(boot_rx) & 0xff;
+		return 0;
+	}
 	if (!ring) {
-		return uart_poll_in(BOOT_CONSOLE, ch);
+		/* Non-hardware guests receive no serial input through CONSOLEIO_read. */
+		return -1;
 	}
 
 	k_spinlock_key_t key = k_spin_lock(&ring_lock);
