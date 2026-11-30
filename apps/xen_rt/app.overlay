@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 / {
+	chosen { zephyr,shell-uart = &xen_hvc; };
 	rt_boot_console: xen-boot-console {
 		compatible = "xen,hvc-consoleio";
 	};

@@ -1,7 +1,17 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #include <zephyr/dt-bindings/interrupt-controller/arm-gic.h>
 
+&xen_hvc {
+	boot-rx-uart = <&rt_vpl011>;
+};
+
 &{/soc} {
+	rt_vpl011: serial@22000000 {
+		compatible = "arm,sbsa-uart";
+		reg = <0 0x22000000 0 0x1000>;
+		/* The console maps this region only in a boot domain. */
+		status = "disabled";
+	};
 	rt_uart2: serial@34000000 {
 		compatible = "ns16550";
 		reg = <0 0x34000000 0 0x10000>;
