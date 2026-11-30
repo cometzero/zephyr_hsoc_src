@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	gic: gic { #address-cells = <0>; #interrupt-cells = <3>; interrupt-controller; };
+
+	passthrough {
+		compatible = "simple-bus";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		serial@34000000 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0 0x34000000 0 0x10000>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 332 4>;
+			clock-frequency = <24000000>;
+			reg-io-width = <4>;
+			reg-shift = <2>;
+			xen,path = "/soc/serial@301c0000";
+			xen,reg = <0 0x301c0000 0 0x10000 0 0x34000000>;
+			/* QVP UART2 has no DMA request lines or bus master. */
+			xen,force-assign-without-iommu;
+		};
+		virtio@2000000 {
+			compatible = "virtio,mmio";
+			reg = <0 0x02000000 0 0x200>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 1 1>;
+			dma-coherent;
+		};
+		virtio@2000200 {
+			compatible = "virtio,mmio";
+			reg = <0 0x02000200 0 0x200>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 2 1>;
+			dma-coherent;
+		};
+	};
+};
