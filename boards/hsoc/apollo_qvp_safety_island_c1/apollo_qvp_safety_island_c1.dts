@@ -145,19 +145,19 @@
 			zephyr,memory-attr = <( DT_MEM_ARM(ATTR_MPU_IO) )>;
 		};
 
-		cl1_pc_mbox_tx: mhuv3@39010000 {
+		cl1_pc_mbox_tx: mhuv3@39000000 {
 			compatible = "arm,mhuv3";
 			#mbox-cells = <1>;
-			reg = <0x0 0x39010000 0x30000>;
+			reg = <0x0 0x39000000 0x30000>;
 			interrupts = <GIC_SPI 40 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
 			interrupt-names = "combined";
 			status = "okay";
 		};
 
-		pc_cl1_mbox_rx: mhuv3@39050000 {
+		pc_cl1_mbox_rx: mhuv3@39040000 {
 			compatible = "arm,mhuv3";
 			#mbox-cells = <1>;
-			reg = <0x0 0x39050000 0x30000>;
+			reg = <0x0 0x39040000 0x30000>;
 			interrupts = <GIC_SPI 41 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
 			interrupt-names = "combined";
 			status = "okay";
