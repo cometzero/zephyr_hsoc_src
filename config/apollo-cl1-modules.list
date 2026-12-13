@@ -1,7 +1,9 @@
 # Zephyr module order used by Apollo FVP local CL1 builds.
-# Paths are relative to the Yocto zephyr-demos-cl1 ${UNPACKDIR}/git tree,
+# Paths are relative to the Yocto zephyr-demos-cl1 ${UNPACKDIR}/${BP} tree,
 # except the local tokens below.
 modules/hal/cmsis
+modules/hal/cmsis_6
+modules/fs/fatfs
 modules/hal/libmetal
 modules/lib/open-amp
 # Common Safety Island Zephyr sources from arm-zena-css.
