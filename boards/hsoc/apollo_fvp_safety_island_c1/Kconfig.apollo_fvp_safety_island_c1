@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 config BOARD_APOLLO_FVP_SAFETY_ISLAND
-	bool "Safety Island clusters of Apollo FVP Safety Island simulation board"
+	bool "Safety Island clusters of Apollo FVP simulation board"
 	select SOC_FVP_AEMV8R_AARCH64
 	select SOC_SERIES_FVP_AEMV8R
 

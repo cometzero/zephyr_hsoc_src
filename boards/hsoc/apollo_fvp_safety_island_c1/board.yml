@@ -5,7 +5,7 @@
 ---
 board:
   name: apollo_fvp_safety_island_c1
-  full_name: FVP Emulation Apollo FVP Safety Island cluster 1
+  full_name: Apollo FVP Safety Island cluster 1
   vendor: hsoc
   socs:
     - name: fvp_aemv8r_aarch64
