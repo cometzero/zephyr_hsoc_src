@@ -49,6 +49,8 @@ CONFIG_CRC=y
 
 # Shell
 CONFIG_SHELL_STACK_SIZE=8192
+# Keep RX interrupt-driven, but drain shell output before returning on SMP.
+CONFIG_SHELL_BACKEND_SERIAL_FORCE_TX_BLOCKING_MODE=y
 CONFIG_SHELL_BACKEND_SERIAL_RX_RING_BUFFER_SIZE=256
 
 # Logging
