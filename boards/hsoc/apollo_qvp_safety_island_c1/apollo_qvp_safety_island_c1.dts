@@ -100,6 +100,16 @@
 			status = "okay";
 		};
 
+		cl1_timer: timer@2a7a0000 {
+			reg = <0x0 0x2a7a0000 0x10000>;
+			interrupts = <GIC_SPI 1 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+		};
+
+		cl1_wdt: watchdog@2a780000 {
+			reg = <0x0 0x2a780000 0x10000>, <0x0 0x2a790000 0x10000>;
+			interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+		};
+
 		uart0: uart@2a410000 {
 			compatible = "arm,pl011";
 			reg = <0x0 0x2a410000 0x10000>;
